@@ -5,6 +5,9 @@ services:
       context: .
       dockerfile: docker/production/app/Dockerfile
     restart: unless-stopped
+    tmpfs:
+      - /var/www/bootstrap/cache:uid=33,gid=33,mode=0775
+      - /var/www/storage/framework/views:uid=33,gid=33,mode=0775
     volumes:
       - storage:/var/www/storage
       - supervisor-logs:/var/log/supervisor
