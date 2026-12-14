@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-# Clear and cache configurations
+# Cache framework bootstrap files
 su -s /bin/sh -c "php artisan optimize --no-interaction" www-data
 
 # Ensure storage link exists
