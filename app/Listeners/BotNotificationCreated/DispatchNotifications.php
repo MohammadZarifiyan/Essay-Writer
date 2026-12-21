@@ -68,6 +68,7 @@ class DispatchNotifications implements ShouldQueueAfterCommit
     protected function createBatch(BotNotificationCreated $event): PendingBatch
     {
         $batch = Bus::batch([]);
+        $batch->allowFailures();
         $batch->finally(function () use ($event) {
             $event->botNotification->status->transitionTo(Finished::class);
         });
